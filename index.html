@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazlı Bacıma Özel</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Kalp Animasyonu */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); opacity:0; }
+    20%{ opacity:0.7; }
+    100%{ transform:translateY(-110vh); opacity:0; }
+}
+
+.hidden{
+    display:none;
+}
+
+h1{
+    font-size:clamp(24px,6vw,40px);
+    color:#800020;
+    animation:fadeIn 1s ease-in-out;
+}
+
+h2{
+    font-size:clamp(22px,5vw,32px);
+}
+
+p{
+    font-size:clamp(16px,4vw,20px);
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#800020;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a00028;
+    transform:scale(1.08);
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.container{
+    padding:20px;
+    max-width:600px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="mainText" class="hidden container">
+    <h1>NAZLI BACIMA ÖZEL</h1>
+    <button id="yunusBtn" class="hidden">YUNUS</button>
+</div>
+
+<div id="letterPage" class="hidden container">
+    <h2>CANIM BACIMMMM</h2>
+    <p>
+    Güzel bacım bir daha bana küsme tmmmıı<br><br>
+    Ben bacımı cok sevıyorum bırıcık bacım gerızekalı da olsa cok degerlı 😝😝🤍🤍
+    </p>
+    <button id="affetBtn" class="hidden">AFFETİM</button>
+</div>
+
+<div id="finalPage" class="hidden container">
+    <h1>CANIM BACIMMM🤍🤍🤍</h1>
+</div>
+
+<script>
+
+/* Kalp Oluşturma */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+
+/* 3 saniye sonra yazı */
+setTimeout(() => {
+    document.getElementById("mainText").classList.remove("hidden");
+}, 3000);
+
+/* 5 saniye sonra buton */
+setTimeout(() => {
+    document.getElementById("yunusBtn").classList.remove("hidden");
+}, 5000);
+
+document.getElementById("yunusBtn").onclick = function(){
+    document.getElementById("mainText").classList.add("hidden");
+    document.getElementById("letterPage").classList.remove("hidden");
+
+    setTimeout(() => {
+        document.getElementById("affetBtn").classList.remove("hidden");
+    }, 10000);
+};
+
+document.getElementById("affetBtn").onclick = function(){
+    document.getElementById("letterPage").classList.add("hidden");
+    document.getElementById("finalPage").classList.remove("hidden");
+};
+
+</script>
+
+</body>
+</html>
